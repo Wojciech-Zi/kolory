@@ -1,0 +1,9 @@
+1-
+SELECT imie, nazwisko, miasto FROM klient WHERE miasto LIKE "Warszawa" OR miasto LIKE "Legionowo";
+2-
+SELECT nazwa FROM produkty WHERE cena_brutto > 500;
+3-
+SELECT kategorie.nazwa_kategorii AS 'nazwa kategorii', AVG(produkty.cena_brutto) AS 'Średnia cena' FROM kategorie
+JOIN produkty ON kategorie.id_kat = produkty.id_kat GROUP BY kategorie.nazwa_kategorii;
+4-
+SELECT zamowienia.id_zam, zamowienia.ilosc, zamowienia.wartosc, produkty.nazwa FROM zamowienia JOIN produkty ON produkty.id_prod = zamowienia.id_prod WHERE zamowienia.id_klient = 2;
